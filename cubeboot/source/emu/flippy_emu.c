@@ -96,6 +96,8 @@ static const struct { const char* alias; const char* volume; } emu_device_aliase
 	{ "ode",         "gcldr" },
 	{ "flippy",      "fldrv" },
 	{ "flippydrive", "fldrv" },
+	{ "mmce_b",      "mcpb"  },
+	{ "mmce_a",      "mcpa"  },
 };
 
 static int emu_match_volume(const char* name, int len) {
@@ -253,11 +255,12 @@ static void emu_unmount_current() {
 // Called once config.ini has been parsed, with the raw [cubeboot] device_order value.
 //
 // The list names FatFs volumes -- sdc (SD2SP2), sdb (memory card slot B), sda (slot A),
-// gcldr (the card inside a GC Loader style ODE) -- plus fldrv, the FlippyDrive, which is
-// not a volume at all (see emu_dev_is_native). The first one that mounts becomes the
-// device everything after this point is read from: the IPL dump, swiss-gc.dol, banners and
-// the games the menu lists. Leaving a device out of the list is how you keep cubiboot off
-// it; there is no separate on/off switch.
+// mcpb/mcpa (an MMCE device's microSD in slot B/A), gcldr (the card inside a GC Loader
+// style ODE) -- plus fldrv, the FlippyDrive, which is not a volume at all (see
+// emu_dev_is_native). The first one that mounts becomes the device everything after this
+// point is read from: the IPL dump, swiss-gc.dol, banners and the games the menu lists.
+// Leaving a device out of the list is how you keep cubiboot off it; there is no separate
+// on/off switch.
 //
 // A NULL or empty value means config.ini did not ask for anything, and the bootstrap already
 // settled on a device using the same default order, so there is nothing to redo.
