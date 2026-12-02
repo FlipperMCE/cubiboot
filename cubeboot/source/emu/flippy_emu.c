@@ -38,7 +38,7 @@ int emu_sd_device = -1;
 //
 // New devices go on the END. The index is the loader-to-patches contract, so
 // inserting one in the middle silently renumbers every device above it.
-static const char* device_prio[] = { "gcldr", "sdc", "sdb", "sda", "fldrv" };
+static const char* device_prio[] = { "gcldr", "sdc", "sdb", "sda", "fldrv", "mcpb", "mcpa" };
 #define EMU_DEV_GCLDR 0
 #define EMU_DEV_FLDRV 4
 
@@ -72,7 +72,9 @@ const char* emu_get_device() {
 // two want the same attachment point (an ODE replaces the drive, a FlippyDrive rides its
 // ribbon), so only one of them can ever answer, and their relative order never decides
 // anything on a real console.
-#define EMU_DEFAULT_DEVICE_ORDER "sdc, sdb, sda, gcldr, fldrv"
+// MMCE (mcpb, mcpa) are card readers too, reached over the memory card protocol; they come
+// after the SD adapters, so an SD adapter keeps priority as before.
+#define EMU_DEFAULT_DEVICE_ORDER "sdc, sdb, sda, mcpb, mcpa, gcldr, fldrv"
 
 static void emu_mount_path(int device, char* path) {
 	memcpy(path, device_prio[device], strlen(device_prio[device]) + 1);
